@@ -1,0 +1,653 @@
+@charset "UTF-8";
+/*currentBgimg:-5 nextBgimg:1 (main.js)*/
+/* Quint（強いが、Expoより弱め） */
+/* Expo（強い） */
+/*
+direvtion： 外側吹き出し(upward)(rightward)(downward)(leftward)
+            内側飾り(upper-left)(upper-right)(lower-right)(lower-left)
+width     : 横幅(+単位)
+Height    : 縦幅(+単位)
+collar    ::色　省略で文字色(currentColor)
+[ex]
+.triangle {
+  &:before {
+    content: "";
+    display: block;
+    @include g.triangle(upward,10px, 15px, #000);
+  }
+}
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+li {
+  list-style: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+a {
+  text-decoration: none;
+}
+a .link-text {
+  text-decoration: underline;
+}
+
+:root {
+  --base-color1: #e0e0e0;
+  --base-color2: #b0bec5;
+  --accent-color:#FC4E32;
+  --border-color: #90a4ae;
+  --text-color: #263238;
+  --button-bg-color: #263238;
+  --button-hover-bg-color: #b0bec5;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at bottom, #5091DD 0%, #030617 100%);
+}
+
+.start {
+  background-color: #222;
+  z-index: 1000;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px;
+}
+@media screen and (min-width: 960px) {
+  .start {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.start__text-area {
+  max-width: 1024px;
+}
+.start__text-area h1 {
+  font: italic bold 3.2rem "Helvetica", Arial, sans-serif;
+  color: #FC4E32;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+@media screen and (min-width: 960px) {
+  .start__text-area h1 {
+    font-size: 3.6rem;
+    line-height: 1.4;
+  }
+}
+.start__text-area p {
+  font: normal normal 16px "Helvetica", Arial, sans-serif;
+  line-height: 1.4;
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+.start__accent-text {
+  color: var(--accent-color);
+}
+@media screen and (min-width: 960px) {
+  .start__text-area p {
+    font-size: 24px;
+    line-height: 1.4;
+  }
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  height: 100vh;
+  background-image: url(../image/bg.jpg);
+  background-size: cover;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+@media screen and (max-width: 519px) {
+  .game-container {
+    width: 100vw;
+  }
+}
+@media screen and (min-width: 960px) {
+  .game-container {
+    aspect-ratio: 4/3;
+  }
+}
+
+.battle-field {
+  flex-grow: 1;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.message-window {
+  position: relative;
+  margin: 16px;
+  margin-bottom: 24px;
+  /* その他のスタイリング */
+}
+
+.chat {
+  display: grid;
+  grid-template-columns: auto 1fr auto; /* 画像の幅と残りのスペース */
+  grid-template-rows: auto 1fr; /* 名前の行とテキストの行 */
+  height: 13rem;
+  background: linear-gradient(135deg, var(--base-color1) 70%, var(--base-color2) 30%);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  color: var(--text-color);
+}
+
+.chat__img {
+  grid-row: 1/span 2;
+  margin: 1.5rem;
+  height: 10rem;
+  aspect-ratio: 1/1;
+  -o-object-fit: cover;
+     object-fit: cover; /* アスペクト比を保ちつつ適切にフィットさせる */
+  -o-object-position: top;
+     object-position: top; /* 上部を基準にトリミング */
+}
+
+.chat__name {
+  grid-column: 2;
+  grid-row: 1;
+  margin-top: 4px;
+  line-height: 1.4;
+  font: normal bold 24px "Helvetica", Arial, sans-serif;
+  color: #263238;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+@media screen and (min-width: 960px) {
+  .chat__name {
+    font-size: 32px;
+    line-height: 1.4;
+  }
+}
+
+.chat__text {
+  grid-column: 2;
+  grid-row: 2;
+  word-wrap: break-all !important;
+  margin-bottom: 12px;
+  margin-right: 18px;
+  font: normal normal 16px "Helvetica", Arial, sans-serif;
+  line-height: 1.4;
+  color: #263238;
+  letter-spacing: 0.04em;
+}
+@media screen and (min-width: 960px) {
+  .chat__text {
+    font-size: 24px;
+    line-height: 1.4;
+  }
+}
+
+.chat__text--dice {
+  font-size: 1.6rem;
+  letter-spacing: 0.06rem;
+}
+
+.chat__img {
+  background-color: #b0bec5;
+  border: 4px solid #90a4ae;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  background: repeating-linear-gradient(45deg, #b0bec5, #b0bec5 10px, #cfd8dc 10px, #cfd8dc 20px);
+}
+
+.chat__btns {
+  grid-template-columns: 1fr auto auto auto;
+  gap: 1.2rem;
+  padding-right: 1.2rem;
+  height: 50px;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.chat__btn {
+  background-color: var(--button-bg-color);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 0.5rem 1rem;
+  width: 60px;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  top: -20%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  z-index: 20;
+}
+
+.chat__btn:hover {
+  background-color: var(--button-hover-bg-color);
+  color: var(--text-color);
+  top: -25%;
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.4);
+}
+
+.chat__btn--is-pushed {
+  background-color: var(--button-hover-bg-color);
+  color: var(--text-color);
+  top: 0;
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes slideDiagonal {
+  0% {
+    -webkit-clip-path: polygon(115% 0, 100% 0, 100% 100%, 100% 100%);
+            clip-path: polygon(115% 0, 100% 0, 100% 100%, 100% 100%);
+  }
+  100% {
+    -webkit-clip-path: polygon(0 0, 100% 0, 100% 100%, -15% 100%);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, -15% 100%);
+  }
+}
+.chat--dice {
+  /* その他のスタイリング */
+  animation: slideDiagonal 0.4s ease-out forwards;
+  background: linear-gradient(135deg, #000 70%, #222 30%);
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 5;
+}
+.chat--dice .chat__text, .chat--dice .chat__name {
+  color: white;
+}
+
+.chat--dice-log {
+  /* その他のスタイリング */
+  background-color: #222;
+  color: white;
+}
+
+.chat--dice .chat__img {
+  opacity: 0;
+}
+
+.chat__text--dice-total {
+  color: red;
+}
+
+.hidden {
+  display: none;
+}
+
+.chat--log {
+  background: none;
+  background-color: var(--base-color1);
+}
+
+.message-window {
+  flex-shrink: 0;
+  position: relative;
+  /* その他のスタイリング */
+}
+
+.backlog {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  -webkit-backdrop-filter: blur(5px);
+          backdrop-filter: blur(5px);
+  z-index: 50;
+  width: 100%;
+  overflow-y: auto;
+  margin: auto;
+}
+
+.backlog-close {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8rem; /* 帯の高さ */
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.5)); /* 半透明の線形グラデーション */
+  color: white; /* テキストの色 */
+  text-align: center; /* テキストを中央揃え */
+  cursor: pointer; /* マウスオーバー時にカーソルを変更 */
+  z-index: 80; /* 必要に応じてz-indexを調整 */
+  font-size: 3rem;
+}
+
+.battle-field {
+  padding: 10px;
+}
+
+.engage {
+  display: grid;
+  grid-column: repeat(2, 1fr);
+  margin: 10px;
+}
+
+.character {
+  position: relative;
+  width: 85px;
+  height: 85px;
+  background-color: black;
+  border-radius: 350px;
+  margin: 8px;
+}
+
+.character__icon {
+  position: absolute;
+  width: 75px;
+  height: 75px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  z-index: 10;
+  border-radius: 350px;
+  border: 1px solid black;
+  transition: background-color 2s ease; /* 色の変化を滑らかにする */
+  background: linear-gradient(white, hsl(0, 0%, 50%));
+}
+
+.character__icon img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: top;
+     object-position: top; /* 上部を基準にトリミング */
+}
+
+.character__canvas {
+  transform: rotate(-90deg);
+  z-index: 5;
+}
+
+.engage {
+  margin: 10px; /* 余白 */
+  border-radius: 10px; /* 角丸の半径 */
+  background-color: rgba(0, 0, 0, 0.9);
+  display: flex;
+  gap: 16px;
+}
+
+#engage0 {
+  display: none;
+}
+
+.status-field {
+  flex-shrink: 0;
+}
+
+.status {
+  position: relative;
+  margin: 16px;
+  display: grid;
+  grid-template-columns: 1fr;
+  background: linear-gradient(135deg, var(--base-color2) 60%, var(--base-color1) 40%);
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-color);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  aspect-ratio: 1.618/1;
+}
+@media screen and (min-width: 520px) {
+  .status {
+    width: 10rem;
+    grid-template-columns: 1fr;
+  }
+}
+@media screen and (min-width: 960px) {
+  .status {
+    width: 14rem;
+    grid-template-columns: 1fr;
+  }
+}
+
+.status__image {
+  position: absolute;
+  right: 0;
+  top: 10px;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  z-index: 10;
+}
+
+.status--pc1 .status__image {
+  transform: scale(-1, 1);
+}
+
+.status--pc2 .status__image {
+  right: -18px;
+}
+
+.status__name, .status__hp, .status__ero {
+  font-weight: bold;
+  z-index: 15;
+  text-shadow: 1px 0 0 #DDD, -1px 0 0 #DDD, 0 1px 0 #DDD, 0 -1px 0 #DDD, 1px 1px 0 #DDD, -1px -1px 0 #DDD, 1px -1px 0 #DDD, -1px 1px 0 #DDD;
+}
+
+.status__name {
+  font-size: 1.8rem;
+  color: var(--base-color1);
+  text-shadow: 1px 0 0 var(--text-color), -1px 0 0 var(--text-color), 0 1px 0 var(--text-color), 0 -1px 0 var(--text-color), 1px 1px 0 var(--text-color), -1px -1px 0 var(--text-color), 1px -1px 0 var(--text-color), -1px 1px 0 var(--text-color);
+}
+
+.status__royces {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  z-index: 15;
+}
+
+.status__royce {
+  /* スタイル設定 */
+  border: 1px solid var(--border-color);
+  background-color: var(--base-color2);
+  /* その他のスタイル */
+}
+
+.status__royce {
+  width: 20px;
+  height: 20px;
+  margin-right: 5px;
+  background-color: grey; /* 初期色 */
+  transform: skewX(-20deg);
+}
+
+.status__royce--d {
+  background-color: #187FC4;
+}
+
+.status__royce--r {
+  background-color: hsl(148, 47%, 48%);
+}
+
+.status__royce--t {
+  background-color: #EA5532;
+}
+
+/* キーフレームアニメーションの定義 */
+@keyframes flashRedThenGray {
+  50% {
+    background-color: #EA5532; /* 赤色 */
+  }
+  100% {
+    background-color: grey; /* 灰色 */
+  }
+}
+.status__royce--animate {
+  animation: flashRedThenGray 2s; /* アニメーションの適用 */
+}
+
+.header {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  background-color: #444;
+  color: white;
+  padding: 10px;
+  text-align: center;
+  height: 80px;
+  flex-shrink: 0;
+  display: none;
+}
+@media screen and (min-width: 960px) {
+  .header {
+    display: flex;
+  }
+}
+
+.game-body {
+  display: flex;
+  flex-grow: 1;
+  height: 100%;
+}
+
+.header__logo {
+  /* ロゴのスタイリング（必要に応じて） */
+  height: 100%;
+}
+
+.menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  display: none;
+}
+
+.menu__btn {
+  /* メニューのスタイリング（必要に応じて） */
+  margin-right: 16px;
+  width: 48px;
+  height: 48px;
+  position: absolute;
+  right: 0; /* 右寄せ */
+  display: block;
+}
+
+.menu__btn img {
+  filter: invert(100%);
+  width: 100%;
+  height: 100%;
+}
+
+.info {
+  display: none;
+  position: fixed;
+  z-index: 500;
+  left: 0;
+  right: 0;
+  top: 25%;
+  bottom: 25%;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.info--is-active {
+  display: block;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4); /* オーバーレイの背景色 */
+  -webkit-backdrop-filter: blur(1px);
+          backdrop-filter: blur(1px);
+  z-index: 100; /* 最前面に表示 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal__content {
+  background: #333;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  min-width: 300px;
+  margin: auto;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  overflow-y: scroll;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal__title {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.modal__text {
+  font-size: 16px;
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+.modal__ic-form input[type=text],
+.modal__ic-form textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #555;
+  background: #222;
+  color: #fff;
+  border-radius: 4px;
+  margin-bottom: 15px;
+}
+
+.modal__ic-form input[type=submit] {
+  background-color: #28a745;
+  border: none;
+  padding: 10px 15px;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.modal__ic-form input[type=submit]:hover {
+  background-color: #218838;
+}
+
+.tooltip {
+  color: var(--accent-color);
+  cursor: pointer;
+}
+
+.modal__title {
+  color: var(--accent-color);
+}/*# sourceMappingURL=game.css.map */

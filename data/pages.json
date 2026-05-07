@@ -1,0 +1,16 @@
+{
+  "generatedFrom": "rr.sql",
+  "pageCount": 1,
+  "pages": [
+    {
+      "id": 1,
+      "title": "2話マスター戦闘",
+      "scenario": 2,
+      "scene": 0,
+      "type": "battle",
+      "chatCount": 571,
+      "file": "pages/page-1-2話マスター戦闘.json",
+      "url": "./index.html?page=1"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Replay Player</title>
+    <link rel="icon" href="./image/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="./css/game.css">
+</head>
+<body>
+    <div id="start" class="start">
+        <div class="start__text-area">
+            <h1>そうさせつめい</h1>
+            <p>文字送り：zキーorメッセージのアイコンあたりをクリック・タップ</p>
+            <p>音量設定やログ：右上の歯車をクリック　音量バカでかい可能性があるので備えよう</p>
+            <p><span class="start__accent-text">オレンジのメッセージ</span>をクリックすると補足説明が開きます。触り逃したらログで見られます。コンボのフレテキとか見られるのでおすすめ！</p>
+            <br>
+            <br>
+        </div>
+    </div>
+
+    <div class="modal hidden">
+        <div id="modal-ic" class="modal__content hidden">
+            <div class="modal__title">Gomenne Coin</div>
+            <p class="modal__text">静的版では送信機能は無効です。</p>
+            <form class="modal__ic-form" action="">
+                <input class="modal__ic-text" type="text">
+                <textarea class="modal__ic-area" cols="30" rows="10"></textarea>
+                <input id="ic-submit" type="submit">
+            </form>
+        </div>
+
+        <div id="modal-info" class="modal__content hidden">
+            <div class="modal__title"></div>
+            <p class="modal__text"></p>
+        </div>
+
+        <div id="modal-config" class="modal__content hidden">
+            <div class="modal__title">設定</div>
+            <p class="modal__text">メッセージスピード</p>
+            <input id="menu__autoplay-speed" type="range">
+            <p class="modal__text">ＢＧＭ音量</p>
+            <input type="range" id="bgmVolume" min="0" max="1" step="0.01" value="1">
+            <p class="modal__text">ＳＥ音量</p>
+            <input type="range" id="seVolume" min="0" max="1" step="0.01" value="1">
+        </div>
+    </div>
+
+    <div class="game-container">
+        <button class="backlog-close hidden">クリックして戻る</button>
+        <div class="backlog hidden"></div>
+        <header class="header">
+            <img class="header__logo" src="./image/title.png" alt="">
+            <div class="menu__btn"><img src="./image/gear.png" alt=""></div>
+        </header>
+
+        <div class="game-body">
+            <section class="status-field" id="status-field"></section>
+            <section class="battle-field" id="battle-field"></section>
+        </div>
+
+        <div class="message-window">
+            <div class="chat" data-type="chat">
+                <img id="current-img" class="chat__img" src="" alt="">
+                <h5 id="current-name" class="chat__name"></h5>
+                <div class="chat__btns">
+                    <button id="chat__btn--auto" class="chat__btn">auto</button>
+                    <button id="chat__btn--log" class="chat__btn btn__log">log</button>
+                    <button id="chat__btn--ic" class="chat__btn">IC</button>
+                </div>
+                <p id="current-text" class="chat__text"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/jquery-3.7.0.min.js"></script>
+    <script src="./js/replay-loader.js"></script>
+    <script src="./js/contents.js"></script>
+</body>
+</html>
